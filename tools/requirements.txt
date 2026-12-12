@@ -1,0 +1,6 @@
+# tools/spy.py: each command imports only what it needs
+jsonschema>=4.18     # validate
+pynacl>=1.5          # keygen, pull, account, upload
+requests>=2.31       # pull, upload, live --ntfy/--webhook
+pyserial>=3.5        # dump, live --port
+paho-mqtt>=2.0       # live --mqtt

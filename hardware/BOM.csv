@@ -1,0 +1,34 @@
+part,tiers,qty_per_unit,approx_unit_usd,ordered_source,notes
+DFRobot FireBeetle 2 ESP32-C5-U (DFR1287),logger|pro|sweep,1,7.40,2026-11-20,6 ordered 2026-11-20 (seller and invoice price not recorded yet; dfrobot.com list price 2026-11-19 shipping extra); scanner for every battery tier: PH2.0 battery plug + CN3165 charger (0.5 A) + 2 A 3.3 V regulator on the board, battery voltage on IO1; U.FL antenna jack (ships with a 2.4 GHz FPC antenna: fit a dual-band one); 25.4 x 60 mm; not DFR1222 (PCB antenna, no U.FL)
+Seeed XIAO ESP32-C5,dongle|mini,1,8.33,Amazon 2026-11-14,dual-band scanner; needs pioarduino platform; 4 ordered: 3-pack $24.99 + single $12.99; Logger/Pro/Sweep now use the FireBeetle (battery plug), so these serve the Dongle and boardtest
+Seeed XIAO ESP32-C3,pro|sweep,1,9.90,Amazon 2026-11-10,bridge; $9.90 single; powered from the scanner's 3V3 pin (its BAT pads stay empty)
+Seeed XIAO ESP32-S3,(previous design),0,16.99,Amazon 2026-11-10,ordered before C5 switch; usable as a 2.4 GHz-only scanner
+USB-C to USB-C data cable (short) or plug-to-plug adapter,dongle,1,5.00,,not ordered; price estimated; must carry data (not charge-only); the only part a Dongle adds to the bare C5
+WS2812 5050 breakout,mini:1|logger:3|pro:3|sweep:3,3,1.40,Amazon 2026-11-10,5-pack $6.99
+Passive buzzer 9 mm,mini|logger,1,0.30,Amazon 2026-11-14,ordered 12085 (12 x 8.5 mm) 20-pack $5.99: bigger than the 9 mm ring in case.py PARTS; measure and use --parts/--fit
+503450 1000mAh LiPo w/ protection,logger|pro|sweep,1,7.99,Amazon 2026-11-10,$7.99 single; must end in a JST-PH 2.0 plug wired + / - like the FireBeetle's socket (plug on the ordered cell unconfirmed: check with a meter)
+503035 500mAh LiPo w/ protection,mini,1,9.29,Amazon 2026-11-14,smaller cell to fit the Mini case; $9.29 single
+SS12D00 slide switch,mini,1,0.25,Amazon 2026-11-14,20-pack $4.99; soldered into the battery lead (Mini only now)
+JST-PH 2-pin extension cable with on/off switch (Adafruit 3064),logger|pro|sweep,1,2.95,,not ordered; adafruit.com price 2026-11-19; battery -> switch -> FireBeetle with no soldering; ~508 mm (coil it in the bay); switch size NOT measured: case.py PARTS "pswitch" is a guess
+Header pin + female jumper wire,pro|sweep,1,0.10,,price estimated; the bridge's 3V3 feed from the scanner, pulled off before flashing the bridge over USB
+Beitian BE-180 GPS,logger|pro|sweep,1,19.99,Amazon 2026-11-10,verify baud; DIYmall $19.99
+SSD1306 0.96in I2C OLED,logger|pro|sweep,1,3.33,Amazon 2026-11-10,ELEGOO 3-pack $9.99
+Mini microSD SPI module 3.3V,logger|pro|sweep,1,1.17,Amazon 2026-11-10,6-pack $6.99
+microSD card 8-32GB,logger|pro|sweep,1,6.00,owned,32 GB or smaller; format FAT32; price estimated
+MAX98357A I2S amplifier,pro|sweep,1,3.44,Amazon 2026-11-10,2-pack $6.88
+20mm 8ohm 1W speaker,option: pro|sweep,0,1.87,Amazon 2026-11-10,only for the shorter cases (Pro 88 mm, Sweep 96 mm); the guides use the XLY
+ADS1115 16-bit ADC,pro|sweep,1,3.96,Amazon 2026-11-14,HiLetgo 3-pack $11.89
+IR photodiode w/ daylight filter + resistor,pro|sweep,1,1.91,Amazon 2026-11-14,BPV10NF 5 for $4.04 + $5.50 shipping (arrives ~Dec 7); resistor from the 25-value 1 ohm-1 Mohm kit ($6.49; check it has 470 k; else 100 k or 1 M)
+Lens finder: 6 red LEDs + resistors,pro|sweep,1,0.10,owned,hard-wired; button is a 7 mm panel button (row below) in the case's -X wall hole; red LEDs owned; 220 ohm from the resistor kit; the 6x6 mm tact 120-pack (Amazon 2026-11-14) is no longer needed for it
+Rayhunter hotspot,pro|sweep,1,25.00,owned,separate device; price estimated
+AD8318 1MHz-8GHz log detector module,sweep,1,27.68,Amazon 2026-11-14,5V ~70mA; $29.45 less $1.77 promotion
+MT3608 boost + P-MOSFET load switch,sweep,1,1.89,Amazon 2026-11-14,MT3608 6-pack $10.99; AO34xx 8-value kit $9.99 (160 pcs): AO3407/AO3407A; with the source on the scanner's 3V3 (no VBAT since the FireBeetle) the gate swings 0 / -3.3 V, so the AO3401 also ordered works too; bench-test either way, Amazon parts are second-source; perfboard kit ordered ($8.99)
+Wideband SMA antenna 700MHz-6GHz,sweep,1,5.00,Amazon 2026-11-14,Eifagur 600-6000 MHz SMA male 2-pack $9.99
+CC1101 sub-GHz module,sweep,1,8.99,Amazon 2026-11-14,receive-only use; $8.99 single with antenna; listing says 315/433/868/915 MHz: check which band arrived
+INMP441 I2S microphone,sweep,1,3.33,Amazon 2026-11-14,3-pack $9.99
+7 mm momentary panel button,logger|pro|sweep,1-2,0.70,Amazon 2026-11-14,Logger: mute; Pro: lens finder; Sweep: sweep mode + lens finder (2); Twidec PBS-110 pre-wired 10-pack $6.99
+M2x8 pan-head self-tapping screws,dongle|mini|logger|pro|sweep,4,0.01,Amazon 2026-11-10,price estimated; Dongle: not with the sliding or snap-fit lid (dongle.py --slide / --snap)
+PETG filament,dongle|mini|logger|pro|sweep,~15-35g,1.00,,price estimated; Dongle: ~6 g
+XLY 4ohm 3W speaker (50 mm dia. x ~20 mm deep),pro|sweep,1,,owned,Pro and Sweep standard build (assembly guides); case.py --speaker 50 --speaker-depth 20 (+30 mm in X; Pro 40.5 / Sweep 45 mm tall); ready-made spk50 STLs fit up to 20 mm depth
+U.FL (IPEX/MHF1) to SMA-female bulkhead pigtail 10-15cm,dongle|option: any,1 (dongle),1.56,Amazon 2026-11-14,external scanner antenna; needs case.py --sma; not MHF4; HiLetgo U.FL-1 15 cm 5-pack $7.79
+2.4/5GHz SMA antenna 2-5dBi,dongle|option: any,1 (dongle),2.87,Amazon 2026-11-14,match SMA vs RP-SMA to the pigtail; dual-band for the C5; the C5 ships with a 2.4 GHz-only FPC antenna; Bingfu 3 dBi SMA male 4-pack $11.49

@@ -1,0 +1,10 @@
+# XIAO ESP32-C5 (8 MB flash), every C5 env. No OTA slot: the project never updates over the air, so the
+# default_8MB.csv table's second 3.3 MB app slot goes to LittleFS, where the Mini and Dongle keep their
+# log (lib/common/logring.h: ~4 MB ring). The app is ~1.5 MB today; 3 MB leaves room.
+# Changing this table wipes LittleFS on the next flash (the log, seq.txt, signatures.bin); NVS stays.
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0x300000,
+spiffs,   data, spiffs,  0x310000,0x4E0000,
+coredump, data, coredump,0x7F0000,0x10000,

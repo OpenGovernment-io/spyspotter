@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="none" stroke-linecap="round">
+<rect width="100%" height="100%" fill="#ffffff" stroke="none"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#17222c" stroke="none">IR photodiode: Pro, Sweep</text>
+<polyline points="138,60 162,60" stroke="#17222c" stroke-width="2"/>
+<text x="150" y="53" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">3V3</text>
+<polyline points="150,60 150,75" stroke="#17222c" stroke-width="2"/>
+<polyline points="150,150 150,121.5" stroke="#17222c" stroke-width="2"/>
+<polyline points="150,103.5 150,75" stroke="#17222c" stroke-width="2"/>
+<polygon points="141,121.5 159,121.5 150,103.5" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="140,103.5 160,103.5" stroke="#17222c" stroke-width="2"/>
+<polyline points="176,94.5 163,105.5" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="163" cy="105.5" r="2" fill="#17222c" stroke="none"/>
+<polyline points="176,104.5 163,115.5" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="163" cy="115.5" r="2" fill="#17222c" stroke="none"/>
+<text x="180" y="116.5" text-anchor="start" font-size="13" fill="#17222c" stroke="none">IR photodiode</text>
+<text x="180" y="132.5" text-anchor="start" font-size="13" fill="#17222c" stroke="none">cathode (short leg) up</text>
+<polyline points="150,150 150,165" stroke="#17222c" stroke-width="2"/>
+<circle cx="150" cy="165" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="150,165 100,165" stroke="#17222c" stroke-width="2"/>
+<circle cx="100" cy="165" r="4.5" fill="#fff" stroke="#17222c" stroke-width="2"/>
+<text x="90" y="169" text-anchor="end" font-size="13" fill="#17222c" stroke="none" font-weight="700">ADS1115 A0</text>
+<polyline points="150,165 150,189.5 143,192.5 157,198.5 143,204.5 157,210.5 143,216.5 157,222.5 150,225.5 150,250" stroke="#17222c" stroke-width="2"/>
+<text x="164.0" y="211.5" text-anchor="start" font-size="13" fill="#17222c" stroke="none">470 k</text>
+<text x="164.0" y="227.5" text-anchor="start" font-size="13" fill="#17222c" stroke="none">1 M if it barely moves at night,</text>
+<text x="164.0" y="243.5" text-anchor="start" font-size="13" fill="#17222c" stroke="none">100 k if it sits near 3.3 V by day</text>
+<polyline points="150,250 150,258" stroke="#17222c" stroke-width="2"/>
+<polyline points="139,258 161,258" stroke="#17222c" stroke-width="2"/>
+<polyline points="143,262 157,262" stroke="#17222c" stroke-width="2"/>
+<polyline points="147,266 153,266" stroke="#17222c" stroke-width="2"/>
+</svg>

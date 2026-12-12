@@ -1,0 +1,109 @@
+ref,board,fit,part,value,package
+U1,main,all,"XIAO ESP32-C5 (scanner), castellated + bottom BAT pads",,XIAO SMD
+U2,main,all,"XIAO ESP32-C3 (bridge), castellated + bottom BAT pads",,XIAO SMD
+R1,main,all,resistor,1k,0603
+R2,main,all,resistor,1k,0603
+TP1,main,opt,link tap pads (listen with a USB-serial adapter),,1x3 2.54
+R3,main,all,resistor,10k,0603
+R4,main,all,resistor,10k,0603
+R5,main,all,resistor,10k,0603
+R6,main,all,resistor,10k,0603
+R7,main,all,resistor,10k,0603
+R8,main,all,resistor,10k,0603
+R9,main,all,resistor,4.7k,0603
+R10,main,all,resistor,4.7k,0603
+J1,main,all,battery connector (JST-PH polarity is NOT standard: check the cell),,JST-PH 2
+Q3,main,all,"P-MOSFET, reverse-battery protection",AO3401A class,SOT-23
+SW1,main,all,"slide switch, right-angle, at the -Y edge",,SPDT
+C1,main,all,capacitor,22u,0805
+J15,main,opt,5 V charge-in pads (dock contacts or a Qi receiver),,2 pads
+D2,main,opt,"Schottky diode, charge-in to the C5's 5 V pin",SS14 class,SOD-123
+J2,main,all,"microSD socket, push-push, at the -X edge",,microSD
+C2,main,all,capacitor,10u,0805
+C3,main,all,capacitor,100n,0603
+R11,main,all,0 ohm link: SD data out straight to MISO (remove if U9 is fitted),0,0603
+U9,main,opt,tri-state buffer: frees MISO when the SD card is deselected,74LVC1G125,SOT-23-5
+J4,main,sweep,"SPI module slot (CC1101, RX only). CONFIRM the module's pin order",,2x4 2.54
+C4,main,sweep,capacitor,10u,0805
+QW1,main,all,"Qwiic socket, scanner bus",,JST-SH 4
+QW2,main,all,"Qwiic socket, bridge bus",,JST-SH 4
+U3,main,opt,"accelerometer (polled, no interrupt pin)",LIS3DH,LGA-16
+C5,main,opt,capacitor,100n,0603
+U4,main,opt,"real-time clock, kept running from the cell with the switch off",RV-3028-C7 class,SON-8
+R12,main,opt,resistor,1k,0603
+U5,main,opt,I2C GPIO expander: 8 extra slow pins for the bridge,PCA9534 class,TSSOP-16
+C6,main,opt,capacitor,100n,0603
+J8,main,opt,add-on header,,2x6 1.27
+JP1,main,all,"LED data source: 1-2 = bridge D0 (Sweep), 2-3 = scanner D2 (Pro today)",,jumper3
+R14,main,all,resistor,330,0603
+JP2,main,all,"bridge D10: 1-2 = microphone (Sweep), 2-3 = vibration motor (Pro)",,jumper3
+R13,main,opt,0 ohm link: expander P0 drives the motor,0,0603
+Q4,main,opt,"N-MOSFET, motor driver",2N7002,SOT-23
+R15,main,opt,resistor,100k,0603
+D4,main,opt,flyback diode,1N4148W,SOD-123
+M1,main,opt,coin vibration motor pads,,2 pads
+U6,main,all,I2S class-D amplifier,MAX98357A,QFN-16
+R16,main,all,resistor (as on the breakout: (L+R)/2),1M,0603
+C7,main,all,capacitor,10u,0805
+C8,main,all,capacitor,100n,0603
+J5,main,all,speaker connector,,JST-PH 2
+Q1A,main,sweep,"N-MOSFET (half of a dual), inverter",2N7002DW,SOT-363
+R17,main,sweep,resistor,100k,0603
+Q1B,main,sweep,"N-MOSFET (other half), gate driver",2N7002DW,SOT-363
+R18,main,sweep,resistor,100k,0603
+Q2,main,sweep,P-MOSFET load switch,AO3401A class,SOT-23
+U7,main,sweep,"boost converter, 5.0 V",MT3608,SOT-23-6
+L1,main,sweep,inductor,22uH,6x6
+D1,main,sweep,Schottky diode,SS34,SMA
+R19,main,sweep,resistor 1 % (5.0 V = 0.6 V x (1 + 110k/15k)),110k,0603
+R20,main,sweep,resistor 1 %,15k,0603
+C9,main,sweep,capacitor,22u,0805
+C10,main,sweep,capacitor,22u,0805
+J6,main,sweep,AD8318 module connector (module stays in the floor bay),,JST-PH 4
+SW2,main,all,"tact switch, right-angle, at the -Y edge",,tact RA
+J16,main,opt,pads for a panel button in parallel with SW2,,2 pads
+J7,main,all,"face cable, 24-way 0.5 mm FFC (cable type must keep pin 1 on pin 1)",,FFC-24
+J10,face,all,"face cable, 24-way 0.5 mm FFC (cable type must keep pin 1 on pin 1)",,FFC-24
+U8,face,all,"16-bit ADC, address 0x48",ADS1115,MSOP-10
+C11,face,all,capacitor,100n,0603
+D5,face,all,"IR photodiode with daylight filter, through-hole",SFH 203 FA / BPV10NF,5 mm TH
+R21,face,all,IR load resistor,470k,0603
+JP3,face,all,IR load select (470k),,jumper2
+R22,face,all,IR load resistor,100k,0603
+JP4,face,all,IR load select (100k),,jumper2
+R23,face,all,IR load resistor,1M,0603
+JP5,face,all,IR load select (1M),,jumper2
+R24,face,all,resistor 0.1 %,10k,0603
+R25,face,all,resistor 0.1 %,10k,0603
+C12,face,all,capacitor,100n,0603
+R26,face,all,resistor 1 %,10k,0603
+R27,face,all,resistor 1 %,10k,0603
+R28,face,all,resistor 1 %,100k,0603
+R29,face,all,resistor 1 %,100k,0603
+C13,face,all,capacitor,100n,0603
+LED1,face,all,addressable LED,WS2812B-5050,5050
+C14,face,all,capacitor,100n,0603
+LED2,face,all,addressable LED,WS2812B-5050,5050
+C15,face,all,capacitor,100n,0603
+LED3,face,all,addressable LED,WS2812B-5050,5050
+C16,face,all,capacitor,100n,0603
+J14,face,opt,"LED chain-out pads (more LEDs, or a remote indicator)",,3 pads
+J11,face,all,OLED header (SSD1306 module). CONFIRM the module's pin order,,1x4 2.54
+J3,face,all,"GPS pads (BE-180 module, patch facing the lid)",,1x4 2.54
+MK1,face,sweep,"I2S MEMS microphone, bottom port, hole in the board",INMP441 / ICS-43434,LGA
+C17,face,sweep,capacitor,100n,0603
+J12,face,all,lens-finder button pads (7 mm panel button in the wall),,2 pads
+R30,face,all,resistor,220,0603
+D6,face,all,red LED around the sight hole,,0805 / 3 mm
+R31,face,all,resistor,220,0603
+D7,face,all,red LED around the sight hole,,0805 / 3 mm
+R32,face,all,resistor,220,0603
+D8,face,all,red LED around the sight hole,,0805 / 3 mm
+R33,face,all,resistor,220,0603
+D9,face,all,red LED around the sight hole,,0805 / 3 mm
+R34,face,all,resistor,220,0603
+D10,face,all,red LED around the sight hole,,0805 / 3 mm
+R35,face,all,resistor,220,0603
+D11,face,all,red LED around the sight hole,,0805 / 3 mm
+QW3,face,all,"Qwiic socket, bridge bus (for a sensor that looks out through the lid)",,JST-SH 4
+J13,face,opt,aux pads on the break-off tab (two expander pins),,1x4 2.54

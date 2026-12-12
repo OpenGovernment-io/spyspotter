@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="none" stroke-linecap="round">
+<rect width="100%" height="100%" fill="#ffffff" stroke="none"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#17222c" stroke="none">Lens finder: Pro, Sweep (no GPIO)</text>
+<polyline points="58,56 82,56" stroke="#17222c" stroke-width="2"/>
+<text x="70" y="49" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">3V3 (scanner)</text>
+<polyline points="70,56 70,80" stroke="#17222c" stroke-width="2"/>
+<circle cx="70" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="70,80 90,66" stroke="#17222c" stroke-width="2"/>
+<circle cx="96" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="80,60 86,60" stroke="#17222c" stroke-width="2"/>
+<text x="96" y="104" text-anchor="start" font-size="13" fill="#546e7a" stroke="none">button</text>
+<polyline points="96,80 560,80" stroke="#17222c" stroke-width="2"/>
+<circle cx="160" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="160,80 160,102.0 153,105.0 167,111.0 153,117.0 167,123.0 153,129.0 167,135.0 160,138.0 160,160" stroke="#17222c" stroke-width="2"/>
+<text x="146.0" y="124.0" text-anchor="end" font-size="13" fill="#17222c" stroke="none">220 Ω</text>
+<text x="146.0" y="140.0" text-anchor="end" font-size="13" fill="#17222c" stroke="none">(150 Ω if dim)</text>
+<polyline points="160,165 160,186.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="160,204.0 160,225" stroke="#17222c" stroke-width="2"/>
+<polygon points="151,186.0 169,186.0 160,204.0" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="150,204.0 170,204.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="172,189.0 184,179.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="184" cy="179.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="172,199.0 184,189.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="184" cy="189.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="160,160 160,165" stroke="#17222c" stroke-width="2"/>
+<polyline points="160,225 160,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="149,233 171,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="153,237 167,237" stroke="#17222c" stroke-width="2"/>
+<polyline points="157,241 163,241" stroke="#17222c" stroke-width="2"/>
+<circle cx="240" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="240,80 240,102.0 233,105.0 247,111.0 233,117.0 247,123.0 233,129.0 247,135.0 240,138.0 240,160" stroke="#17222c" stroke-width="2"/>
+<polyline points="240,165 240,186.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="240,204.0 240,225" stroke="#17222c" stroke-width="2"/>
+<polygon points="231,186.0 249,186.0 240,204.0" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="230,204.0 250,204.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="252,189.0 264,179.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="264" cy="179.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="252,199.0 264,189.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="264" cy="189.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="240,160 240,165" stroke="#17222c" stroke-width="2"/>
+<polyline points="240,225 240,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="229,233 251,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="233,237 247,237" stroke="#17222c" stroke-width="2"/>
+<polyline points="237,241 243,241" stroke="#17222c" stroke-width="2"/>
+<circle cx="320" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="320,80 320,102.0 313,105.0 327,111.0 313,117.0 327,123.0 313,129.0 327,135.0 320,138.0 320,160" stroke="#17222c" stroke-width="2"/>
+<polyline points="320,165 320,186.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="320,204.0 320,225" stroke="#17222c" stroke-width="2"/>
+<polygon points="311,186.0 329,186.0 320,204.0" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="310,204.0 330,204.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="332,189.0 344,179.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="344" cy="179.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="332,199.0 344,189.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="344" cy="189.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="320,160 320,165" stroke="#17222c" stroke-width="2"/>
+<polyline points="320,225 320,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="309,233 331,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="313,237 327,237" stroke="#17222c" stroke-width="2"/>
+<polyline points="317,241 323,241" stroke="#17222c" stroke-width="2"/>
+<circle cx="400" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="400,80 400,102.0 393,105.0 407,111.0 393,117.0 407,123.0 393,129.0 407,135.0 400,138.0 400,160" stroke="#17222c" stroke-width="2"/>
+<polyline points="400,165 400,186.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="400,204.0 400,225" stroke="#17222c" stroke-width="2"/>
+<polygon points="391,186.0 409,186.0 400,204.0" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="390,204.0 410,204.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="412,189.0 424,179.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="424" cy="179.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="412,199.0 424,189.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="424" cy="189.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="400,160 400,165" stroke="#17222c" stroke-width="2"/>
+<polyline points="400,225 400,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="389,233 411,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="393,237 407,237" stroke="#17222c" stroke-width="2"/>
+<polyline points="397,241 403,241" stroke="#17222c" stroke-width="2"/>
+<circle cx="480" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="480,80 480,102.0 473,105.0 487,111.0 473,117.0 487,123.0 473,129.0 487,135.0 480,138.0 480,160" stroke="#17222c" stroke-width="2"/>
+<polyline points="480,165 480,186.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="480,204.0 480,225" stroke="#17222c" stroke-width="2"/>
+<polygon points="471,186.0 489,186.0 480,204.0" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="470,204.0 490,204.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="492,189.0 504,179.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="504" cy="179.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="492,199.0 504,189.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="504" cy="189.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="480,160 480,165" stroke="#17222c" stroke-width="2"/>
+<polyline points="480,225 480,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="469,233 491,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="473,237 487,237" stroke="#17222c" stroke-width="2"/>
+<polyline points="477,241 483,241" stroke="#17222c" stroke-width="2"/>
+<circle cx="560" cy="80" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="560,80 560,102.0 553,105.0 567,111.0 553,117.0 567,123.0 553,129.0 567,135.0 560,138.0 560,160" stroke="#17222c" stroke-width="2"/>
+<polyline points="560,165 560,186.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="560,204.0 560,225" stroke="#17222c" stroke-width="2"/>
+<polygon points="551,186.0 569,186.0 560,204.0" fill="#17222c" stroke="#17222c" stroke-width="1.5"/>
+<polyline points="550,204.0 570,204.0" stroke="#17222c" stroke-width="2"/>
+<polyline points="572,189.0 584,179.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="584" cy="179.0" r="2" fill="#17222c" stroke="none"/>
+<polyline points="572,199.0 584,189.0" stroke="#17222c" stroke-width="1.5"/>
+<circle cx="584" cy="189.0" r="2" fill="#17222c" stroke="none"/>
+<text x="590" y="199.0" text-anchor="start" font-size="13" fill="#17222c" stroke="none">red 3 mm</text>
+<polyline points="560,160 560,165" stroke="#17222c" stroke-width="2"/>
+<polyline points="560,225 560,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="549,233 571,233" stroke="#17222c" stroke-width="2"/>
+<polyline points="553,237 567,237" stroke="#17222c" stroke-width="2"/>
+<polyline points="557,241 563,241" stroke="#17222c" stroke-width="2"/>
+</svg>

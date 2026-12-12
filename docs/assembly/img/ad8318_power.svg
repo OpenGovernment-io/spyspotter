@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="none" stroke-linecap="round">
+<rect width="100%" height="100%" fill="#ffffff" stroke="none"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#17222c" stroke="none">RF detector power and output: Sweep</text>
+<polyline points="138,58 162,58" stroke="#17222c" stroke-width="2"/>
+<text x="150" y="51" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">3V3 (scanner)</text>
+<polyline points="150,58 150,90" stroke="#17222c" stroke-width="2"/>
+<circle cx="150" cy="90" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<rect x="110" y="108" width="130" height="72" rx="5" fill="#f4f7f9" stroke="#78909c" stroke-width="1.5"/>
+<text x="175.0" y="140.0" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">AO3407</text>
+<text x="175.0" y="156.0" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">P-MOSFET</text>
+<text x="150" y="122" text-anchor="middle" font-size="11" fill="#546e7a" stroke="none">S</text>
+<text x="118" y="144" text-anchor="start" font-size="11" fill="#546e7a" stroke="none">G</text>
+<text x="150" y="174" text-anchor="middle" font-size="11" fill="#546e7a" stroke="none">D</text>
+<polyline points="150,90 150,108" stroke="#17222c" stroke-width="2"/>
+<polyline points="150,90 70,90" stroke="#17222c" stroke-width="2"/>
+<polyline points="70,90 70,97.0 63,100.0 77,106.0 63,112.0 77,118.0 63,124.0 77,130.0 70,133.0 70,140" stroke="#17222c" stroke-width="2"/>
+<text x="56.0" y="119.0" text-anchor="end" font-size="13" fill="#17222c" stroke="none">100 k</text>
+<polyline points="70,140 110,140" stroke="#17222c" stroke-width="2"/>
+<circle cx="70" cy="140" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<text x="158" y="200" text-anchor="start" font-size="11" fill="#546e7a" stroke="none">(AO3401 also works)</text>
+<polyline points="70,140 40,140" stroke="#17222c" stroke-width="2"/>
+<circle cx="40" cy="140" r="4.5" fill="#fff" stroke="#17222c" stroke-width="2"/>
+<text x="40" y="168" text-anchor="middle" font-size="12" fill="#17222c" stroke="none" font-weight="700">bridge C3 D8</text>
+<text x="40" y="183" text-anchor="middle" font-size="12" fill="#17222c" stroke="none" font-weight="700">HIGH = off</text>
+<polyline points="150,180 150,215 240,215" stroke="#17222c" stroke-width="2"/>
+<rect x="240" y="185" width="160" height="60" rx="5" fill="#f4f7f9" stroke="#78909c" stroke-width="1.5"/>
+<text x="320.0" y="211.0" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">MT3608</text>
+<text x="320.0" y="227.0" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">set to 5.0 V</text>
+<text x="248" y="219" text-anchor="start" font-size="11" fill="#546e7a" stroke="none">IN</text>
+<text x="392" y="219" text-anchor="end" font-size="11" fill="#546e7a" stroke="none">OUT</text>
+<text x="320" y="239" text-anchor="middle" font-size="11" fill="#546e7a" stroke="none">GND</text>
+<polyline points="400,215 450,215" stroke="#17222c" stroke-width="2"/>
+<polyline points="320,245 320,253" stroke="#17222c" stroke-width="2"/>
+<polyline points="309,253 331,253" stroke="#17222c" stroke-width="2"/>
+<polyline points="313,257 327,257" stroke="#17222c" stroke-width="2"/>
+<polyline points="317,261 323,261" stroke="#17222c" stroke-width="2"/>
+<rect x="450" y="185" width="150" height="60" rx="5" fill="#f4f7f9" stroke="#78909c" stroke-width="1.5"/>
+<text x="525.0" y="219.0" text-anchor="middle" font-size="13" fill="#17222c" stroke="none" font-weight="700">AD8318</text>
+<text x="458" y="219" text-anchor="start" font-size="11" fill="#546e7a" stroke="none">VCC</text>
+<text x="592" y="219" text-anchor="end" font-size="11" fill="#546e7a" stroke="none">VOUT</text>
+<text x="525" y="239" text-anchor="middle" font-size="11" fill="#546e7a" stroke="none">GND</text>
+<text x="525" y="199" text-anchor="middle" font-size="11" fill="#546e7a" stroke="none">RF IN</text>
+<polyline points="525,245 525,253" stroke="#17222c" stroke-width="2"/>
+<polyline points="514,253 536,253" stroke="#17222c" stroke-width="2"/>
+<polyline points="518,257 532,257" stroke="#17222c" stroke-width="2"/>
+<polyline points="522,261 528,261" stroke="#17222c" stroke-width="2"/>
+<polyline points="525,185 525,150" stroke="#17222c" stroke-width="2"/>
+<polyline points="525,150 525,120" stroke="#17222c" stroke-width="2"/>
+<polyline points="510,105 525,120 540,105 510,105" stroke="#17222c" stroke-width="2"/>
+<text x="548" y="118" text-anchor="start" font-size="12" fill="#17222c" stroke="none">wideband antenna (SMA, +X wall)</text>
+<polyline points="600,215 680,215" stroke="#17222c" stroke-width="2"/>
+<circle cx="680" cy="215" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="680,215 680,219.5 673,222.5 687,228.5 673,234.5 687,240.5 673,246.5 687,252.5 680,255.5 680,260" stroke="#17222c" stroke-width="2"/>
+<text x="694.0" y="241.5" text-anchor="start" font-size="13" fill="#17222c" stroke="none">10 k</text>
+<circle cx="680" cy="260" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="680,260 740,260" stroke="#17222c" stroke-width="2"/>
+<circle cx="740" cy="260" r="4.5" fill="#fff" stroke="#17222c" stroke-width="2"/>
+<text x="750" y="264" text-anchor="start" font-size="13" fill="#17222c" stroke="none" font-weight="700">ADS1115 A1</text>
+<polyline points="680,260 680,264.5 673,267.5 687,273.5 673,279.5 687,285.5 673,291.5 687,297.5 680,300.5 680,305" stroke="#17222c" stroke-width="2"/>
+<text x="666.0" y="286.5" text-anchor="end" font-size="13" fill="#17222c" stroke="none">10 k</text>
+<polyline points="680,305 680,313" stroke="#17222c" stroke-width="2"/>
+<polyline points="669,313 691,313" stroke="#17222c" stroke-width="2"/>
+<polyline points="673,317 687,317" stroke="#17222c" stroke-width="2"/>
+<polyline points="677,321 683,321" stroke="#17222c" stroke-width="2"/>
+<text x="16" y="314" text-anchor="start" font-size="12" fill="#b71c1c" stroke="none">Bench-test the MOSFET: MT3608 output ~0 V with D8 HIGH (gate = source = 3.3 V), and 5.0 V with D8 LOW</text>
+<text x="16" y="329" text-anchor="start" font-size="12" fill="#b71c1c" stroke="none">and the AD8318 connected. Set the MT3608 to 5.0 V before connecting the AD8318.</text>
+</svg>

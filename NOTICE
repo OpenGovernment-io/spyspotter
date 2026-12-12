@@ -1,0 +1,29 @@
+Spy Spotter
+Licensed under the GNU General Public License v3.0 or later (see LICENSE).
+
+This project includes detection signature data derived from the following projects.
+See firmware/signatures/signatures.json for per-entry provenance (file, line, commit).
+
+SignalSweep - Copyright B0z0dcl0wn - GPL-3.0-or-later
+  https://github.com/B0z0dcl0wn/SignalSweep
+FlipDeFlock - Copyright (c) 2026 ReconGrunt - GPL-3.0-or-later
+  https://github.com/ReconGrunt/FlipDeFlock
+  ("FlipDeFlock" name and logo are not licensed; referenced here for attribution only.)
+Flock You - Copyright (c) 2026 colonelpanichacks - MIT License
+  https://github.com/colonelpanichacks/flock-you
+  Full MIT license text: docs/licenses/flock-you-MIT.txt
+
+eye-spy (NOTICE reproduced in docs/licenses/eye-spy-NOTICE.txt)
+Copyright 2024 SimeonOnSecurity (https://github.com/simeononsecurity)
+This product is licensed under the Apache License, Version 2.0.
+  SimeonOnSecurity - https://github.com/simeononsecurity/eye-spy
+
+Flock-You ESP32 port - SimeonOnSecurity - Apache-2.0
+  https://github.com/simeononsecurity/flock-you-esp32
+
+Upstream research credited by those projects: @NitekryDPaul / OrdoOuroborous (Flock OUI field dataset),
+DeFlock and DeFlockJoplin, GainSec (Raven BLE services), dougborg (Flock-You PR#39), wgreenberg.
+Tracker-following approach: AirGuard, SEEMOO TU Darmstadt (Apache-2.0).
+
+Map data that tools/osm.py downloads at the user's request is (c) OpenStreetMap contributors, Open Database
+License 1.0 (https://www.openstreetmap.org/copyright).

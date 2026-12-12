@@ -1,0 +1,4 @@
+{
+ "_comment": "Project upload public key (base64, from spy keygen). Public, not a secret; pinned here so the CLI does not trust the server for it.",
+ "public_key": "dAphxF2/ybBA3WIgSWJ2hb0RrhCmpE3MD3lUh6X2vW8="
+}

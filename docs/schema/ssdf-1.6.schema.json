@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:spy-spotter:ssdf:1.6",
+  "title": "Spy Spotter Detection Format (SSDF) 1.6",
+  "description": "One detection (or system event) per JSON object; files are JSON Lines (.jsonl), one object per line. Keys are stable within a major version. Unknown keys must be ignored by readers, so minor versions can add keys.",
+  "type": "object",
+  "required": ["ssdf", "device", "seq", "sensor", "category"],
+  "additionalProperties": true,
+  "properties": {
+    "ssdf": {"enum": ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"], "description": "Format version. Firmware 0.13.0+ writes 1.6 (sample: position samples of fixed cameras), 0.11.0-0.12.0 wrote 1.5 (category DEVICE, confidence tier seen), 0.10.0 wrote 1.4 (adds tier dongle and location.source), 0.8.0-0.9.0 wrote 1.3 (sensor ieee802154 and its target keys), 0.7.0 wrote 1.2 (chain, follow.moved_m and three categories), 0.5.1-0.6.0 wrote 1.1 (target.addr_type), older firmware 1.0; tools set at least 1.1 when they add target.vendor. Older records are valid 1.6 records."},
+    "device": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "description": "Unit name, e.g. det-01. Set by the owner; never a hardware serial."},
+        "tier": {"enum": ["mini", "dongle", "logger", "pro", "sweep"], "description": "dongle (1.4): a bare scanner board on a phone's USB port."},
+        "firmware": {"type": "string", "description": "Firmware version string."}
+      }
+    },
+    "seq": {"type": "integer", "minimum": 1, "description": "Per-device record number. Unique per device; the dedupe key is (device.id, seq)."},
+    "time": {"type": ["string", "null"], "format": "date-time", "description": "UTC time, ISO 8601 with Z: from GPS, or (1.4, tiers without GPS) from the clock of the phone or computer on the USB cable. null when no clock is available."},
+    "uptime_s": {"type": "integer", "minimum": 0, "description": "Seconds since the device booted. Always present, so records without a clock can still be ordered."},
+    "location": {
+      "type": ["object", "null"],
+      "description": "Where the DETECTOR was, not the detected equipment. null without a GPS fix (or, on tiers without GPS, while no host is sending its position).",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180},
+        "sats": {"type": "integer", "minimum": 0},
+        "hdop": {"type": "number", "minimum": 0},
+        "accuracy_m": {"type": "number", "minimum": 0, "description": "Approximate horizontal accuracy of the detector's own position."},
+        "source": {"enum": ["gps", "host"], "description": "1.4: where the position came from. host = the phone or computer on the USB cable sent it (tiers without GPS: dongle, mini); its accuracy_m is what that host reported. Absent = the device's own GPS."}
+      }
+    },
+    "sensor": {
+      "enum": ["wifi", "ble", "ieee802154", "rayhunter", "ir", "rf", "subghz", "ultrasonic", "system"],
+      "description": "Which part of the device produced the record. ieee802154 (1.3): Zigbee / Thread frames heard in baseline mode."
+    },
+    "category": {
+      "enum": ["FLOCK", "ALPR", "ACOUSTIC", "BODYCAM", "POLICE_GEAR", "RADIO", "CAMERA", "CRIME_CENTER", "ROADSIDE",
+               "FLEET", "GLASSES", "TRACKER", "DRONE", "SKIMMER", "HACKING_GEAR", "OTHER",
+               "DEAUTH", "CELL_SITE_SIMULATOR", "IR_ILLUMINATOR", "RF_STRONG", "SUBGHZ_TX", "ULTRASONIC_BEACON",
+               "ROGUE_AP", "BLE_FLOOD", "NEW_DEVICE", "STATUS", "DEVICE"],
+      "description": "What was detected. The first 16 come from the signature database; the rest from sensors and system events. DEVICE (1.5): any other device the radios heard (no alert-worthy signature match), at most once per device per 10 minutes; never an alert, never public."
+    },
+    "label": {"type": "string", "description": "Human-readable description, e.g. 'Flock MAC (registered block)'."},
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "weight": {"type": "integer", "minimum": 0, "maximum": 100, "description": "Strongest matching signature's weight."},
+        "total": {"type": "integer", "minimum": 0, "description": "Sum of all matching signature weights."},
+        "tier": {"enum": ["alert", "listed", "weak", "follow", "sensor", "seen"], "description": "alert: >=70 alone; listed: 60; weak: supporting only; follow: tracker follow gate passed; sensor: threshold on a physical sensor; seen (1.5): a DEVICE record, heard and nothing more."},
+        "severity": {"enum": ["low", "medium", "high"], "description": "Rayhunter warnings only."}
+      }
+    },
+    "signal": {
+      "type": "object",
+      "properties": {
+        "rssi_dbm": {"type": "integer", "minimum": -127, "maximum": 20},
+        "channel": {"type": "integer", "description": "Wi-Fi channel; for sensor ieee802154 the 802.15.4 channel, 11-26 (all in the 2.4 GHz band)."},
+        "band_ghz": {"enum": [2.4, 5]},
+        "freq_mhz": {"type": "number"},
+        "level": {"type": "number", "description": "Raw sensor level (IR volts, RF dBm, ultrasonic SNR dB)."}
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "Identifiers of the detected device as broadcast. Private: never published (see DATA_POLICY).",
+      "properties": {
+        "mac": {"type": "string", "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$"},
+        "ssid": {"type": "string"},
+        "name": {"type": "string", "description": "BLE advertised name."},
+        "mfr_id": {"type": "integer", "minimum": 0, "maximum": 65535, "description": "BLE manufacturer company ID."},
+        "services": {"type": "array", "items": {"type": "string"}, "description": "BLE service UUIDs, lowercase; 16-bit as 4 hex digits."},
+        "pan_id": {"type": "string", "pattern": "^[0-9a-f]{4}$", "description": "ieee802154 only (1.3): the network's 16-bit PAN ID, lowercase hex."},
+        "short_addr": {"type": "string", "pattern": "^[0-9a-f]{4}$", "description": "ieee802154 only (1.3): the device's 16-bit address inside that network, lowercase hex. Assigned by the network; it can change when the device rejoins."},
+        "eui64": {"type": "string", "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){7}$", "description": "ieee802154 only (1.3): the device's 64-bit address, when a frame carried it. Zigbee devices use their IEEE-assigned one; Thread devices make theirs up."},
+        "proto": {"enum": ["zigbee", "thread"], "description": "ieee802154 only (1.3): which kind of network, guessed from the frame layout. Absent when it could not be told."},
+        "addr_type": {"enum": ["public", "random"], "description": "BLE only (1.1, firmware 0.5.1+): whether the advertiser used its IEEE-assigned public address or a random one (static, resolvable or non-resolvable private)."},
+        "vendor": {
+          "type": "object",
+          "description": "Added by tools (spy vendors / convert --vendors), never by firmware (1.1). Registrant of the MAC's IEEE block: usually the radio chip/module maker, not the product brand or operator. Only for globally administered Wi-Fi MACs, BLE public addresses and Zigbee 64-bit addresses (eui64).",
+          "required": ["name", "registry", "prefix"],
+          "properties": {
+            "name": {"type": "string", "description": "Organization name as the IEEE lists it ('Private' when the registrant paid to hide it)."},
+            "registry": {"enum": ["MA-L", "MA-M", "MA-S", "IAB"], "description": "IEEE registry: 24-, 28- or 36-bit assignment (IAB: the older 36-bit registry)."},
+            "prefix": {"type": "string", "pattern": "^[0-9a-f]{6}([0-9a-f]|[0-9a-f]{3})?$", "description": "Assigned prefix, lowercase hex, no separators."},
+            "db": {"type": ["string", "null"], "description": "Date the IEEE listings were downloaded (YYYY-MM-DD)."}
+          }
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^sig[0-9]{4}$", "description": "Entry in firmware/signatures/signatures.json (provenance, sources, license)."},
+        "count": {"type": "integer", "minimum": 1, "description": "How many signatures matched."}
+      }
+    },
+    "follow": {
+      "type": "object",
+      "description": "Tracker follow gate, for TRACKER records.",
+      "properties": {"sightings": {"type": "integer"}, "minutes": {"type": "number"},
+                     "moved_m": {"type": "integer", "minimum": 0, "description": "1.2: farthest the tracker was seen from where this run of sightings began, in meters. Only with a GPS fix."}}
+    },
+    "chain": {
+      "type": "object",
+      "description": "1.2, firmware 0.7.0+: tamper evidence. Each record links to the one before it; anchor records are signed by the device. See docs/DATA_FORMAT.md.",
+      "required": ["prev"],
+      "properties": {
+        "prev": {"type": "string", "pattern": "^([A-Za-z0-9+/]{43}=)?$", "description": "Base64 SHA-256 of the previous record's line exactly as written, without the newline. Empty for the first record a device chained."},
+        "key": {"type": "string", "pattern": "^[A-Za-z0-9+/]{43}=$", "description": "Anchor records: the device's Ed25519 public key, base64."},
+        "sig": {"type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$", "description": "Anchor records: base64 Ed25519 signature of 'SSDF-ANCHOR1|<device.id>|<seq>|<chain.prev>'."}
+      }
+    },
+    "detail": {"type": "string", "description": "Free text, e.g. Rayhunter's warning message."},
+    "sample": {"const": true, "description": "1.6, firmware 0.13.0+: a position sample of a fixed camera (FLOCK, ALPR, ACOUSTIC, CRIME_CENTER, ROADSIDE) logged between its alerts while moving, for spy pinpoint: signal.rssi_dbm, target.mac, signature.id and the envelope's location, no label or confidence. Never an alert and not another sighting: tools do not count, map, report or upload it. Absent on every other record."}
+  }
+}

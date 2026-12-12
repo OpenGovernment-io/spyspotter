@@ -1,0 +1,26 @@
+# secrets
+firmware/src/bridge/secrets.h
+*.key
+config.json
+.detector/
+# build
+firmware/.pio/
+__pycache__/
+*.pyc
+# private exports
+export/
+*.sqlite
+
+# local offline-build config
+firmware/platformio.sandbox.ini
+.spyspotter/
+.snoopspotter/
+# private data (the only tracked log is docs/examples/sample.jsonl, which is synthetic)
+*.jsonl
+!docs/examples/*.jsonl
+*_rfparty/
+*.wigle.csv
+deflock-candidates.osm
+
+# personal bridge sound clips (docs/SOUNDS.md)
+firmware/data/

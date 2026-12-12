@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="none" stroke-linecap="round">
+<rect width="100%" height="100%" fill="#ffffff" stroke="none"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#17222c" stroke="none">Power: Mini</text>
+<polyline points="70,70 70,112" stroke="#17222c" stroke-width="2"/>
+<polyline points="52,112 88,112" stroke="#17222c" stroke-width="3"/>
+<polyline points="60,122 80,122" stroke="#17222c" stroke-width="3"/>
+<polyline points="70,122 70,190" stroke="#17222c" stroke-width="2"/>
+<text x="44" y="110" text-anchor="end" font-size="13" fill="#17222c" stroke="none">LiPo</text>
+<text x="44" y="126" text-anchor="end" font-size="13" fill="#17222c" stroke="none">3.7 V</text>
+<text x="94" y="108" text-anchor="start" font-size="12" fill="#546e7a" stroke="none">+</text>
+<polyline points="70,70 150,70" stroke="#17222c" stroke-width="2"/>
+<circle cx="150" cy="70" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="150,70 186,54" stroke="#17222c" stroke-width="2"/>
+<circle cx="192" cy="70" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<text x="171" y="96" text-anchor="middle" font-size="13" fill="#546e7a" stroke="none">slide switch</text>
+<polyline points="192,70 300,70" stroke="#17222c" stroke-width="2"/>
+<circle cx="300" cy="70" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<text x="306" y="60" text-anchor="start" font-size="13" fill="#17222c" stroke="none" font-weight="700">VBAT (switched)</text>
+<polyline points="300,70 300,110 330,110" stroke="#17222c" stroke-width="2"/>
+<text x="338" y="106" text-anchor="start" font-size="12" fill="#17222c" stroke="none">BAT+ pad on the XIAO (underside)</text>
+<text x="338" y="121" text-anchor="start" font-size="12" fill="#17222c" stroke="none">LED VCC</text>
+<polyline points="70,190 560,190" stroke="#17222c" stroke-width="2"/>
+<circle cx="300" cy="190" r="3.5" fill="#17222c" stroke="#17222c" stroke-width="2"/>
+<polyline points="560,190 560,198" stroke="#17222c" stroke-width="2"/>
+<polyline points="549,198 571,198" stroke="#17222c" stroke-width="2"/>
+<polyline points="553,202 567,202" stroke="#17222c" stroke-width="2"/>
+<polyline points="557,206 563,206" stroke="#17222c" stroke-width="2"/>
+<text x="306" y="182" text-anchor="start" font-size="12" fill="#17222c" stroke="none">GND: BAT- pad, the LED, the buzzer</text>
+</svg>

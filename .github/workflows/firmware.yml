@@ -1,0 +1,101 @@
+# Build the published firmware (the Dongle only, for now), run the tests, and:
+#   - always: keep the firmware as a workflow artifact
+#   - tag v*: publish a GitHub release with the firmware image
+name: firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # releases on tags
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # Built firmware, keyed on everything under firmware/ (the build reads nothing outside it: sources, libs,
+      # signatures_gen.h, platformio.ini with the pinned platform, partition tables, scripts). A push that only
+      # touches tools or docs reuses the image and skips the PlatformIO build (several minutes).
+      # Restored BEFORE libdeps so .pio isn't there yet; it is excluded from the hash anyway.
+      - uses: actions/cache@v4
+        id: fw
+        with:
+          path: |
+            firmware/.pio/build/dongle/firmware.factory.bin
+          key: fw-dongle-${{ hashFiles('firmware/**', '!firmware/.pio/**') }}
+      # Libraries only. Do NOT cache ~/.platformio: its toolchains came to 3.4 GB compressed, and restoring
+      # that filled the runner's disk ("No space left on device") before anything was built. Downloading
+      # them each run takes a few minutes and has always worked.
+      - uses: actions/cache@v4
+        id: libdeps
+        with:
+          path: firmware/.pio/libdeps
+          key: libdeps-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install tools
+        run: pip install platformio jsonschema pynacl
+      # Only the Dongle for now (Daniel, 2026-11-18): the other models come back once they have a working prototype.
+      # Also built when libdeps missed: test_settings needs ArduinoJson from firmware/.pio/libdeps.
+      - name: Build firmware (Dongle only for now)
+        if: steps.fw.outputs.cache-hit != 'true' || steps.libdeps.outputs.cache-hit != 'true'
+        working-directory: firmware
+        run: |
+          for env in dongle; do
+            pio run -e "$env"
+          done
+      - name: Firmware reused from cache
+        if: steps.fw.outputs.cache-hit == 'true' && steps.libdeps.outputs.cache-hit == 'true'
+        run: |
+          echo "::notice::firmware/ unchanged since the cached build (${{ steps.fw.outputs.cache-matched-key }}), PlatformIO build skipped"
+      - name: Host tests (signatures, settings, wav)
+        run: |
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_wav.cpp -o /tmp/twav && /tmp/twav
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_field.cpp -o /tmp/tfld && /tmp/tfld
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_hostfix.cpp -o /tmp/thf && /tmp/thf
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_anomaly.cpp -o /tmp/tano && /tmp/tano
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_ieee154.cpp -o /tmp/t154 && /tmp/t154
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_devlog.cpp -o /tmp/tdev && /tmp/tdev
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_sample.cpp -o /tmp/tsmp && /tmp/tsmp
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_blink.cpp -o /tmp/tblk && /tmp/tblk
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_linkq.cpp -o /tmp/tlnq && /tmp/tlnq
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_logring.cpp -o /tmp/tlr && /tmp/tlr
+          sudo apt-get install -y --no-install-recommends libsodium-dev
+          g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_seclog.cpp -lsodium -o /tmp/tsec && /tmp/tsec
+          mkdir -p /tmp/upfw && g++ -std=c++17 -Wall -Wextra -I firmware/lib/common tools/test_upload.cpp -lsodium -o /tmp/tup && /tmp/tup /tmp/upfw
+          UPLOAD_FW_DIR=/tmp/upfw python -m unittest tools/tests/test_upload_fw.py
+          g++ -std=c++17 -Wall -DSIG_WITH_LABELS -I firmware/lib/signatures tools/test_signatures.cpp -o /tmp/tsig && /tmp/tsig
+          python tools/sigbundle.py /tmp/test_sigs.bin
+          g++ -std=c++17 -Wall -Wextra -DSIG_WITH_LABELS -I firmware/lib/signatures tools/test_sigbundle.cpp -lsodium -o /tmp/tsb && /tmp/tsb /tmp/test_sigs.bin
+          g++ -std=c++17 -Wall -I firmware/lib/common -I firmware/.pio/libdeps/dongle/ArduinoJson/src tools/test_settings.cpp -o /tmp/tset && /tmp/tset
+      - name: Python tests
+        run: python -m unittest discover -s tools/tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spy-spotter-firmware
+          path: firmware/.pio/build/dongle/firmware.factory.bin
+          retention-days: 30
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: spy-spotter-firmware, path: fw }
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv fw/firmware.factory.bin "spy-spotter-dongle-${GITHUB_REF_NAME}.factory.bin"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes \
+            "spy-spotter-dongle-${GITHUB_REF_NAME}.factory.bin"

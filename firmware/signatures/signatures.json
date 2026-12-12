@@ -1,0 +1,7092 @@
+{
+ "schema": 1,
+ "generated_by": "tools/import_signatures.py",
+ "sources": {
+  "signalsweep": {
+   "repo": "B0z0dcl0wn/SignalSweep",
+   "dir": "B0z0dcl0wn_SignalSweep",
+   "commit": "3af18d99c4f2",
+   "license": "GPL-3.0-or-later"
+  },
+  "eyespy": {
+   "repo": "simeononsecurity/eye-spy",
+   "dir": "simeononsecurity_eye-spy",
+   "commit": "5dba436175fd",
+   "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+  },
+  "flipdeflock": {
+   "repo": "ReconGrunt/FlipDeFlock",
+   "dir": "ReconGrunt_FlipDeFlock",
+   "commit": "343f87e5dc38",
+   "license": "GPL-3.0-or-later (name/logo not licensed)"
+  },
+  "flockyou": {
+   "repo": "colonelpanichacks/flock-you",
+   "dir": "colonelpanichacks_flock-you",
+   "commit": "1e814bc07ec9",
+   "license": "MIT"
+  }
+ },
+ "rules": {
+  "tracker_follow": {
+   "min_hits": 3,
+   "min_duration_s": 1800,
+   "max_gap_s": 300,
+   "source": "simeononsecurity/eye-spy src/es_detect.h (TRACKER_FOLLOW_*)",
+   "min_move_m": 300
+  },
+  "unknown_follower": {
+   "min_hits": 3,
+   "min_duration_s": 300,
+   "source": "simeononsecurity/eye-spy (follower engine, per project write-up)"
+  },
+  "min_rssi_dbm": -90,
+  "standard_services_never_vendor_evidence": [
+   6144,
+   6145,
+   6148,
+   6149,
+   6152,
+   6153,
+   6154,
+   6157,
+   6159,
+   6160,
+   6161,
+   6162,
+   6163,
+   6164,
+   6165,
+   6166,
+   6168,
+   6169,
+   6170,
+   6172,
+   6173,
+   6174,
+   6175,
+   6176,
+   6177,
+   6178,
+   6179,
+   6182,
+   6202
+  ],
+  "default_off_categories": [
+   "HACKING_GEAR",
+   "FLEET"
+  ],
+  "never_public_categories": [
+   "TRACKER",
+   "GLASSES",
+   "HACKING_GEAR",
+   "SKIMMER",
+   "OTHER"
+  ]
+ },
+ "categories": [
+  "FLOCK",
+  "ALPR",
+  "ACOUSTIC",
+  "BODYCAM",
+  "POLICE_GEAR",
+  "RADIO",
+  "CAMERA",
+  "CRIME_CENTER",
+  "ROADSIDE",
+  "FLEET",
+  "GLASSES",
+  "TRACKER",
+  "DRONE",
+  "SKIMMER",
+  "HACKING_GEAR",
+  "OTHER"
+ ],
+ "signatures": [
+  {
+   "label": "SoundThinking",
+   "category": "ACOUSTIC",
+   "match": {
+    "type": "mac_prefix",
+    "value": "d4:11:d6"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 374,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 130,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 150,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0000"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "alpr"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0001"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "automate"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0002"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "licenseplat"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0003"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "lpr"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0004"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "motorola"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0005"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "plateread"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0006"
+  },
+  {
+   "label": "ALPR SSID keyword",
+   "category": "ALPR",
+   "match": {
+    "type": "ssid_contains",
+    "value": "vigilant"
+   },
+   "weight": 50,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 154,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0007"
+  },
+  {
+   "label": "ELSAG (plate reader)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:b3:d5:1c:5"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 508,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0008"
+  },
+  {
+   "label": "Ekin (plate reader / traffic)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "04:c3:e6:9"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 510,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0009"
+  },
+  {
+   "label": "Elsag Datamat device",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:40:de"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 543,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0010"
+  },
+  {
+   "label": "Gatsometer (traffic enforcement)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:18:29"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 507,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0011"
+  },
+  {
+   "label": "Genetec (AutoVu / Sharp)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:0a:b1"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 478,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0012"
+  },
+  {
+   "label": "Genetec (AutoVu / Sharp)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:50:c2:be:7"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 511,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0013"
+  },
+  {
+   "label": "Genetec (AutoVu / Sharp)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:bf:15"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 479,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 377,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0014"
+  },
+  {
+   "label": "Genetec (AutoVu / Sharp)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "0c:bf:15"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 480,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 377,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0015"
+  },
+  {
+   "label": "Jenoptik device",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:04:4c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 540,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0016"
+  },
+  {
+   "label": "Jenoptik device",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "48:e3:c3"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 541,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0017"
+  },
+  {
+   "label": "Kapsch device",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:e0:6a"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 542,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0018"
+  },
+  {
+   "label": "Motorola Solutions / Vigilant",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:0e:58"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 136,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0019"
+  },
+  {
+   "label": "Neology (ALPR / tolling)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:17:3d"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 482,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0020"
+  },
+  {
+   "label": "Perceptics (plate reader)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:b3:d5:88:a"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 509,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0021"
+  },
+  {
+   "label": "Redflex (traffic enforcement)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:30:7e"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 505,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0022"
+  },
+  {
+   "label": "Selex ES device",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:b3:d5:52:1"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 544,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0023"
+  },
+  {
+   "label": "Selex ES device",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:b3:d5:f5:e"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 545,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0024"
+  },
+  {
+   "label": "Sensys Traffic (traffic enforcement)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:22:9f"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 506,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0025"
+  },
+  {
+   "label": "Ubicquia (streetlight node)",
+   "category": "ALPR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "94:7b:be"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 524,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 296,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0026"
+  },
+  {
+   "label": "Axon (TASER company ID)",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 845
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 446,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0027"
+  },
+  {
+   "label": "Axon Body 2 camera (pairing)",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "AB2-"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 436,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0028"
+  },
+  {
+   "label": "Axon Body 3 camera (pairing)",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "AB3-"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 437,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0029"
+  },
+  {
+   "label": "Axon Body 4 camera (pairing)",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "AB4-"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 438,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0030"
+  },
+  {
+   "label": "Axon Enterprise device",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:25:df"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 433,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/main.cpp",
+     "line": 459,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 210,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0031"
+  },
+  {
+   "label": "Axon Signal System",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fe6c"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 440,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0032"
+  },
+  {
+   "label": "Axon device hotspot",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "AXON-"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 439,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0033"
+  },
+  {
+   "label": "Axon service UUID",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fc81"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 447,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0034"
+  },
+  {
+   "label": "Axon service UUID",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fe6b"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 448,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0035"
+  },
+  {
+   "label": "Digital Ally FirstVu body cam",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "firstvu"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 455,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0036"
+  },
+  {
+   "label": "Digital Ally camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:23:bd"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 487,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 435,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0037"
+  },
+  {
+   "label": "Digital Barriers camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:24:39"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 500,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0038"
+  },
+  {
+   "label": "L-3 Mobile-Vision camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "38:73:ea:0"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 503,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0039"
+  },
+  {
+   "label": "PRO-VISION camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "9c:83:bf"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 502,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0040"
+  },
+  {
+   "label": "Private block seen on Axon cams",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "d8:1f:65"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 575,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0041"
+  },
+  {
+   "label": "Reveal Media body cam",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "reveal media"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 454,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0042"
+  },
+  {
+   "label": "Utility BodyWorn body cam",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "bodyworn"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 452,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0043"
+  },
+  {
+   "label": "Utility Inc. (BodyWorn) camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:09:bc"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 497,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 411,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0044"
+  },
+  {
+   "label": "Utility Inc. (BodyWorn) camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:16:ed"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 498,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 411,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0045"
+  },
+  {
+   "label": "VIEVU camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "fc:01:9e"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 499,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0046"
+  },
+  {
+   "label": "WatchGuard Video camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1d:96"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 486,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0047"
+  },
+  {
+   "label": "Wolfcom body cam",
+   "category": "BODYCAM",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "wolfcom"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 453,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0048"
+  },
+  {
+   "label": "Zepcam camera",
+   "category": "BODYCAM",
+   "match": {
+    "type": "mac_prefix",
+    "value": "48:46:8d"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 501,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0049"
+  },
+  {
+   "label": "Amcrest camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "90:c7:d8"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0050"
+  },
+  {
+   "label": "Amcrest camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "9c:8e:cd"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0051"
+  },
+  {
+   "label": "Arlo camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "14:b4:84"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0052"
+  },
+  {
+   "label": "Arlo camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "3c:37:86"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0053"
+  },
+  {
+   "label": "Avigilon Alta device",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:1a:d5"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 533,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 392,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0054"
+  },
+  {
+   "label": "Axis Communications camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:40:8c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 534,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0055"
+  },
+  {
+   "label": "Axis Communications camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "ac:cc:8e"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 536,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0056"
+  },
+  {
+   "label": "Axis Communications camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b8:a4:4f"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 535,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0057"
+  },
+  {
+   "label": "Axis Communications camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e8:27:25"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 537,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0058"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "amcrest"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0059"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "arlo"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0060"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "axis"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0061"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "blink"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0062"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "cam"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0063"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "cctv"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0064"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "dahua"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0065"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "doorbell"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0066"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "dvr"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0067"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "flir"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0068"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "genetec"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0069"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "hanwha"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0070"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "hikvision"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0071"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "ipcam"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0072"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "lorex"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0073"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "mobotix"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0074"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "nest"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0075"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "nvr"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0076"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "protect"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0077"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "reolink"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0078"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "ring"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0079"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "surv"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0080"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "unifi"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0081"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "vivotek"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0082"
+  },
+  {
+   "label": "Camera SSID keyword",
+   "category": "CAMERA",
+   "match": {
+    "type": "ssid_contains",
+    "value": "wyze"
+   },
+   "weight": 20,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 160,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0083"
+  },
+  {
+   "label": "Dahua camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "3c:ef:8c"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0084"
+  },
+  {
+   "label": "Dahua camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "4c:11:bf"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0085"
+  },
+  {
+   "label": "Dahua camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "90:02:a9"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0086"
+  },
+  {
+   "label": "Dahua camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e0:50:8b"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0087"
+  },
+  {
+   "label": "FLIR camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:40:48"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0088"
+  },
+  {
+   "label": "FLIR camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "ac:3a:7a"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0089"
+  },
+  {
+   "label": "Hanwha camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:09:6c"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0090"
+  },
+  {
+   "label": "Hanwha camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "34:40:b5"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0091"
+  },
+  {
+   "label": "Hikvision camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "28:57:be"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0092"
+  },
+  {
+   "label": "Hikvision camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "44:19:b6"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0093"
+  },
+  {
+   "label": "Hikvision camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "4c:bd:8f"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0094"
+  },
+  {
+   "label": "Hikvision camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "bc:ad:28"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0095"
+  },
+  {
+   "label": "Hikvision camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "c4:2f:90"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0096"
+  },
+  {
+   "label": "Mobotix camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1b:c5"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0097"
+  },
+  {
+   "label": "Nest camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "64:16:66"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0098"
+  },
+  {
+   "label": "Reolink camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "ec:71:db"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0099"
+  },
+  {
+   "label": "Ring/Nest camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "18:b4:30"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0100"
+  },
+  {
+   "label": "Ring/Nest camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "f0:27:65"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0101"
+  },
+  {
+   "label": "Ubiquiti camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "24:a4:3c"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0102"
+  },
+  {
+   "label": "Ubiquiti camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "a8:9f:ba"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0103"
+  },
+  {
+   "label": "Ubiquiti camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "fc:ec:da"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0104"
+  },
+  {
+   "label": "Verkada camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e0:a7:00"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 532,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 358,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0105"
+  },
+  {
+   "label": "Vivotek camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:2b:67"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0106"
+  },
+  {
+   "label": "Wyze camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "2c:aa:8e"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0107"
+  },
+  {
+   "label": "Wyze camera",
+   "category": "CAMERA",
+   "match": {
+    "type": "mac_prefix",
+    "value": "d0:3f:27"
+   },
+   "weight": 40,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 42,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0108"
+  },
+  {
+   "label": "Fusus device",
+   "category": "CRIME_CENTER",
+   "match": {
+    "type": "mac_prefix",
+    "value": "7c:83:34:4"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 380,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0109"
+  },
+  {
+   "label": "Fusus device",
+   "category": "CRIME_CENTER",
+   "match": {
+    "type": "mac_prefix",
+    "value": "84:b3:86:5"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 379,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0110"
+  },
+  {
+   "label": "AeroVironment drone",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1a:f9"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 569,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0111"
+  },
+  {
+   "label": "AeroVironment drone",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "8c:1f:64:b0:7"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 570,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0112"
+  },
+  {
+   "label": "Drone Remote ID (OpenDroneID, BLE)",
+   "category": "DRONE",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fffa"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/main.cpp",
+     "line": 611,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0113"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:12:1c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0114"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:26:7e"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0115"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "04:a8:5a"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0116"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "0c:9a:e6"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0117"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "34:91:f0"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0118"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "34:d2:62"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0119"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "48:1c:b9"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0120"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "4c:43:f6"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0121"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "58:b8:58"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0122"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "60:60:1f"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0123"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "74:b8:0f"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0124"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "88:29:85"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0125"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "8c:58:23"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0126"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "90:03:b7"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0127"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "90:3a:e6"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0128"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "9c:5a:8a"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0129"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "a0:14:3d"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0130"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e4:7a:2c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0131"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "ec:71:5e"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0132"
+  },
+  {
+   "label": "Drone manufacturer",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "ec:72:f7"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0133"
+  },
+  {
+   "label": "Shield AI drone",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "14:dd:48"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 571,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0134"
+  },
+  {
+   "label": "Skydio drone",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "38:1d:14"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 567,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0135"
+  },
+  {
+   "label": "Teal drone",
+   "category": "DRONE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b0:30:c8"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 568,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 482,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0136"
+  },
+  {
+   "label": "Cradlepoint Router",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:30:44"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 456,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0137"
+  },
+  {
+   "label": "Cradlepoint Router",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:e0:1c"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 457,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0138"
+  },
+  {
+   "label": "Peplink Router",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1a:dd"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 458,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0139"
+  },
+  {
+   "label": "Sierra Wireless Infrastructure",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:a0:d5"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 462,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0140"
+  },
+  {
+   "label": "Sierra Wireless Infrastructure",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "28:a3:31"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 463,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0141"
+  },
+  {
+   "label": "Sierra Wireless Infrastructure",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "50:13:9d"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 464,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0142"
+  },
+  {
+   "label": "Sierra Wireless Infrastructure",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "64:ce:6e"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 465,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0143"
+  },
+  {
+   "label": "Sierra Wireless Infrastructure",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "84:db:2f"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 466,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0144"
+  },
+  {
+   "label": "Sierra Wireless Infrastructure",
+   "category": "FLEET",
+   "match": {
+    "type": "mac_prefix",
+    "value": "cc:93:4a"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 467,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0145"
+  },
+  {
+   "label": "Flock BLE Name",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "flock"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 412,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 171,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0146"
+  },
+  {
+   "label": "Flock BLE Name",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "pigvision"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 413,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 171,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0147"
+  },
+  {
+   "label": "Flock BLE manufacturer ID (XUNTONG)",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 2504
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 183,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0148"
+  },
+  {
+   "label": "Flock BLE name",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "dfutarg"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 171,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0149"
+  },
+  {
+   "label": "Flock BLE name",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "penguin"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 171,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0150"
+  },
+  {
+   "label": "Flock BLE name",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "raven"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 171,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0151"
+  },
+  {
+   "label": "Flock Raven service UUID",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3100"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 399,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 206,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0152"
+  },
+  {
+   "label": "Flock Raven service UUID",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3200"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 399,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 206,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0153"
+  },
+  {
+   "label": "Flock Raven service UUID",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3300"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 399,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 206,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0154"
+  },
+  {
+   "label": "Flock Raven service UUID",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3400"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 399,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 206,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0155"
+  },
+  {
+   "label": "Flock Raven service UUID",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3500"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 399,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 206,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0156"
+  },
+  {
+   "label": "Flock Raven service range",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid16_range",
+    "value": [
+     12544,
+     13568
+    ]
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 230,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Exclude standard Bluetooth SIG services (see standard_services in rules)",
+   "id": "sig0157"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_word",
+    "value": "flck"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Matched as a whole word, not anywhere in the SSID (ours, 2026-11-20; upstream: contains)",
+   "id": "sig0158"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_contains",
+    "value": "flock"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 137,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0159"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_contains",
+    "value": "flocksafety"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0160"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_word",
+    "value": "fs ext"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Matched as a whole word, not anywhere in the SSID (ours, 2026-11-20; upstream: contains)",
+   "id": "sig0161"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_word",
+    "value": "fs ext battery"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 137,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "note": "Matched as a whole word, not anywhere in the SSID (ours, 2026-11-20; upstream: contains)",
+   "id": "sig0162"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_word",
+    "value": "penguin"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 137,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "note": "Matched as a whole word, not anywhere in the SSID (ours, 2026-11-20; upstream: contains)",
+   "id": "sig0163"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_contains",
+    "value": "pigvision"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0164"
+  },
+  {
+   "label": "Flock SSID keyword",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_word",
+    "value": "raven"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 142,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Matched as a whole word, not anywhere in the SSID (ours, 2026-11-20; upstream: contains)",
+   "id": "sig0165"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:f4:8d"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0166"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "04:0d:84"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0167"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "08:3a:88"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0168"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "14:5a:fc"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0169"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "14:b5:cd"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0170"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "1c:34:f1"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0171"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "24:b2:b9"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0172"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "38:5b:44"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0173"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "3c:91:80"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0174"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "48:27:ea"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "note": "IEEE assigns this prefix to Samsung Electronics, used in many consumer products: weak (ours, 2026-11-20; upstream weight 70)",
+   "id": "sig0175"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "58:00:e3"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0176"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "58:8e:81"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0177"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "5c:93:a2"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0178"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "64:6e:69"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0179"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:08:94"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0180"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "70:c9:4e"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0181"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "74:4c:a1"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0182"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "80:30:49"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0183"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "90:35:ea"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0184"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "94:08:53"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0185"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "94:34:69"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0186"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "9c:2f:9d"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0187"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b4:e3:f9"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0188"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b8:1e:a4"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0189"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b8:35:32"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0190"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "c0:35:32"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0191"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "d0:39:57"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0192"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "d8:f3:bc"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0193"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e0:0a:f6"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0194"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e0:4f:43"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0195"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e4:aa:ea"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0196"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "e8:d0:fc"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0197"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "ec:1b:bd"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0198"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "f0:82:c0"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0199"
+  },
+  {
+   "label": "Flock MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "f4:6a:dd"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 362,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0200"
+  },
+  {
+   "label": "Flock MAC (registered block)",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b4:1e:52"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 370,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 121,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0201"
+  },
+  {
+   "label": "Flock OUI",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "3c:61:05"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "IEEE assigns this prefix to Espressif, used in many consumer products: weak (ours, 2026-11-20; upstream weight 70)",
+   "id": "sig0202"
+  },
+  {
+   "label": "Flock OUI",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "3c:71:bf"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "note": "IEEE assigns this prefix to Espressif, used in many consumer products: weak (ours, 2026-11-20; upstream weight 70)",
+   "id": "sig0203"
+  },
+  {
+   "label": "Flock OUI",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "a4:cf:12"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "note": "IEEE assigns this prefix to Espressif, used in many consumer products: weak (ours, 2026-11-20; upstream weight 70)",
+   "id": "sig0204"
+  },
+  {
+   "label": "Flock OUI",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "d4:bb:e6"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 65,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "IEEE assigns this prefix to Huawei Device, used in many consumer products: weak (ours, 2026-11-20; upstream weight 70)",
+   "id": "sig0205"
+  },
+  {
+   "label": "Flock battery (auth service)",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "e8ccbb38-9532-46a8-9fe5-1814df172e6f"
+   },
+   "weight": 80,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 402,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 263,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0206"
+  },
+  {
+   "label": "Flock battery (safety service)",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "20c944c1-add2-42d7-a638-967ee9a26ff6"
+   },
+   "weight": 80,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 404,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0207"
+  },
+  {
+   "label": "Flock camera factory-default MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "exact_mac",
+    "value": "00:03:7f:4f:00:16"
+   },
+   "weight": 90,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 123,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0208"
+  },
+  {
+   "label": "Flock camera factory-default MAC",
+   "category": "FLOCK",
+   "match": {
+    "type": "exact_mac",
+    "value": "00:03:7f:50:00:01"
+   },
+   "weight": 90,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 123,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0209"
+  },
+  {
+   "label": "Flock camera hotspot",
+   "category": "FLOCK",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "Flock Camera"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 419,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0210"
+  },
+  {
+   "label": "Flock contract-manufacturer OUI",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:03:7f"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    },
+    {
+     "project": "colonelpanichacks/flock-you",
+     "file": "main.cpp",
+     "line": 163,
+     "commit": "1e814bc07ec9",
+     "license": "MIT"
+    }
+   ],
+   "id": "sig0211"
+  },
+  {
+   "label": "Flock contract-manufacturer OUI",
+   "category": "FLOCK",
+   "match": {
+    "type": "mac_prefix",
+    "value": "f8:a2:d6"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 86,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0212"
+  },
+  {
+   "label": "Flock external battery",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "fs ext battery"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 418,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 171,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0213"
+  },
+  {
+   "label": "Nordic DFU service (Flock battery while updating)",
+   "category": "FLOCK",
+   "match": {
+    "type": "ble_uuid",
+    "value": "00001530-1212-efde-1523-785feabcd123"
+   },
+   "weight": 30,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 264,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0214"
+  },
+  {
+   "label": "HeyCyan smart glasses",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_uuid",
+    "value": "7905fff0-b5ce-4e99-a40f-4b1e122d00d0"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 610,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0215"
+  },
+  {
+   "label": "Luxottica Tristar device",
+   "category": "GLASSES",
+   "match": {
+    "type": "mac_prefix",
+    "value": "38:47:12"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 604,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0216"
+  },
+  {
+   "label": "Luxottica Tristar device",
+   "category": "GLASSES",
+   "match": {
+    "type": "mac_prefix",
+    "value": "80:aa:1c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 603,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0217"
+  },
+  {
+   "label": "Meta device (glasses or headset)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_uuid",
+    "value": "feb7"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 596,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0218"
+  },
+  {
+   "label": "Meta device (glasses or headset)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_uuid",
+    "value": "feb8"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 597,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0219"
+  },
+  {
+   "label": "Ray-Ban / Oakley Meta glasses",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 3411,
+    "and": [
+     {
+      "type": "ble_uuid",
+      "value": "fd5f"
+     }
+    ]
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 588,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0220"
+  },
+  {
+   "label": "Ray-Ban / Oakley Meta glasses (Meta ID)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 427,
+    "and": [
+     {
+      "type": "ble_uuid",
+      "value": "fd5f"
+     }
+    ]
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 593,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0221"
+  },
+  {
+   "label": "Smart glasses (by name)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "ray-ban"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 608,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0222"
+  },
+  {
+   "label": "Smart glasses (by name)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "rayneo"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 608,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0223"
+  },
+  {
+   "label": "Smart glasses (by name)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "rokid"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 608,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0224"
+  },
+  {
+   "label": "Smart glasses (by name)",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "spectacles"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 608,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0225"
+  },
+  {
+   "label": "Snap Spectacles",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 962
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 589,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0226"
+  },
+  {
+   "label": "Snap Spectacles",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fe45"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 599,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0227"
+  },
+  {
+   "label": "Vuzix smart glasses",
+   "category": "GLASSES",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 1548
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 600,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0228"
+  },
+  {
+   "label": "'pwned' SSID (ESP deauther default)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "pwned"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 644,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0229"
+  },
+  {
+   "label": "Bruce BLE attack mode",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "bruce-flooder"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 662,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0230"
+  },
+  {
+   "label": "Bruce BLE attack mode",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "bruce-pn532-ble"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 663,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0231"
+  },
+  {
+   "label": "Bruce BLE attack mode",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "bruce-spammer"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 661,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0232"
+  },
+  {
+   "label": "Bruce BLE attack mode",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "brucesniffer"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 660,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0233"
+  },
+  {
+   "label": "Bruce attack-mode AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "BRUCE-UDP"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 658,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0234"
+  },
+  {
+   "label": "Bruce attack-mode AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "BruceKarma"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 656,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0235"
+  },
+  {
+   "label": "Bruce attack-mode AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "BruceShell"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 657,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0236"
+  },
+  {
+   "label": "Bruce attack-mode AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "BruceSniffer"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 659,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0237"
+  },
+  {
+   "label": "Bruce default AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "BruceNet"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 648,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0238"
+  },
+  {
+   "label": "Bruce joke-SSID beacon spam",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "Yell BRUCE for Password"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 652,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0239"
+  },
+  {
+   "label": "Flipper Zero (black)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3081"
+   },
+   "weight": 80,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 617,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0240"
+  },
+  {
+   "label": "Flipper Zero (transparent)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3083"
+   },
+   "weight": 80,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 619,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0241"
+  },
+  {
+   "label": "Flipper Zero (white)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_uuid",
+    "value": "3082"
+   },
+   "weight": 80,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 618,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0242"
+  },
+  {
+   "label": "GhostESP default AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "GhostNet"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 649,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0243"
+  },
+  {
+   "label": "GhostESP evil portal AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "EvilAP"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 665,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0244"
+  },
+  {
+   "label": "GhostESP evil portal AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "EvilPortal"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 664,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0245"
+  },
+  {
+   "label": "Marauder OTA updater AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "MarauderOTA"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 650,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0246"
+  },
+  {
+   "label": "Name contains Flipper",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ble_name_contains",
+    "value": "flipper"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 632,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0247"
+  },
+  {
+   "label": "OUI-Spy Detector AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "snoopuntothem"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 641,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0248"
+  },
+  {
+   "label": "OUI-Spy Foxhunter AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "foxhunter"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 642,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0249"
+  },
+  {
+   "label": "OUI-Spy capture AP (PCAP / BLE Sniff)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "ouispy-"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 643,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0250"
+  },
+  {
+   "label": "OUI-Spy selector AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "oui-spy"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 638,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0251"
+  },
+  {
+   "label": "Pineapple management AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "Pineapple_"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 635,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0252"
+  },
+  {
+   "label": "PorkChop web-remote AP",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "PORKCHOP"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 654,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0253"
+  },
+  {
+   "label": "Rick Roll beacon spam (Marauder / Bruce)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "ssid_prefix",
+    "value": "01 Never gonna give you up"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 651,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0254"
+  },
+  {
+   "label": "STM32WB address (Flipper Zero uses this)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "80:e1:26"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 628,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0255"
+  },
+  {
+   "label": "STM32WB address (Flipper Zero uses this)",
+   "category": "HACKING_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "80:e1:27"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 629,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0256"
+  },
+  {
+   "label": "Decatur Electronics radar",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "6c:18:11"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 515,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0257"
+  },
+  {
+   "label": "Federal Signal (lightbar / siren)",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "08:3c:03:0"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 516,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0258"
+  },
+  {
+   "label": "Gamber-Johnson (vehicle dock)",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "68:da:73:b"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 548,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0259"
+  },
+  {
+   "label": "Havis (vehicle dock)",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1f:9c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 547,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0260"
+  },
+  {
+   "label": "Kustom Signals radar",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "58:e8:76:c"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 514,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0261"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:04:7d"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 525,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0262"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:18:85"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 526,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0263"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1f:92"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 527,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0264"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "10:74:6f"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 530,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0265"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 1260
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 562,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0266"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "4c:cc:34"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 528,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0267"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "9c:86:2b"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 531,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0268"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "b8:e2:8c"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 529,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "ReconGrunt/FlipDeFlock",
+     "file": "helpers/flock_db.c",
+     "line": 336,
+     "commit": "343f87e5dc38",
+     "license": "GPL-3.0-or-later (name/logo not licensed)"
+    }
+   ],
+   "id": "sig0269"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fd8e"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 563,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0270"
+  },
+  {
+   "label": "Motorola Solutions device",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fe04"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 564,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0271"
+  },
+  {
+   "label": "Stalker radar (Applied Concepts)",
+   "category": "POLICE_GEAR",
+   "match": {
+    "type": "mac_prefix",
+    "value": "1c:82:59:d"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 513,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0272"
+  },
+  {
+   "label": "Codan (Daniels) radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:14:91"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 560,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0273"
+  },
+  {
+   "label": "Codan radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:12:e0"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 559,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0274"
+  },
+  {
+   "label": "EF Johnson radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:08:b8"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 554,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0275"
+  },
+  {
+   "label": "Harris radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:00:c3"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 551,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0276"
+  },
+  {
+   "label": "Harris radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:06:ec"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 552,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0277"
+  },
+  {
+   "label": "Harris radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:17:f3"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 553,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0278"
+  },
+  {
+   "label": "Hytera radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "64:69:bc"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 557,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0279"
+  },
+  {
+   "label": "Hytera radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "9c:06:6e"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 558,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0280"
+  },
+  {
+   "label": "Sepura radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:1e:96"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 556,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0281"
+  },
+  {
+   "label": "Tait radio",
+   "category": "RADIO",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:0d:ca"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 555,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0282"
+  },
+  {
+   "label": "BLIP Systems (BlipTrack sensor)",
+   "category": "ROADSIDE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:0e:a5"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 491,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0283"
+  },
+  {
+   "label": "Iteris (BlueTOAD roadside sensor)",
+   "category": "ROADSIDE",
+   "match": {
+    "type": "mac_prefix",
+    "value": "00:14:7b"
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 490,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0284"
+  },
+  {
+   "label": "Card-skimmer Bluetooth module (HC-0x)",
+   "category": "SKIMMER",
+   "match": {
+    "type": "ble_name_exact",
+    "value": "HC-03"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 273,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0285"
+  },
+  {
+   "label": "Card-skimmer Bluetooth module (HC-0x)",
+   "category": "SKIMMER",
+   "match": {
+    "type": "ble_name_exact",
+    "value": "HC-05"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 273,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0286"
+  },
+  {
+   "label": "Card-skimmer Bluetooth module (HC-0x)",
+   "category": "SKIMMER",
+   "match": {
+    "type": "ble_name_exact",
+    "value": "HC-06"
+   },
+   "weight": 60,
+   "tier": "listed",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/es_detect.h",
+     "line": 273,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0287"
+  },
+  {
+   "label": "Apple Find My / AirTag (separated from owner)",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_mfr_data",
+    "value": {
+     "company": 76,
+     "offset": 2,
+     "byte": 18
+    }
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 1193,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "note": "Not a bare 0x004C match (that is every Apple device). Follow-gated.",
+   "id": "sig0288"
+  },
+  {
+   "label": "Apple Find My accessory",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_mfr_data",
+    "value": {
+     "company": 76,
+     "offset": 2,
+     "byte": 30
+    }
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/main.cpp",
+     "line": 511,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Follow-gated",
+   "id": "sig0289"
+  },
+  {
+   "label": "Chipolo Tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_mfr_id",
+    "value": 2243
+   },
+   "weight": 70,
+   "tier": "alert",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 684,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0290"
+  },
+  {
+   "label": "Chipolo Tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fe33"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 682,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0291"
+  },
+  {
+   "label": "Chipolo Tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fe65"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 683,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0292"
+  },
+  {
+   "label": "Google Find Hub (FMDN) tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_service_data",
+    "value": {
+     "uuid16": 65194,
+     "offset": 0,
+     "bytes": [
+      64,
+      65
+     ]
+    }
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 1308,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "note": "0x41 = unwanted-tracking mode. Eddystone shares 0xFEAA: check frame byte. Follow-gated.",
+   "id": "sig0293"
+  },
+  {
+   "label": "Samsung SmartTag",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fd5a"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/main.cpp",
+     "line": 630,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Follow-gated: alert only on sustained presence",
+   "id": "sig0294"
+  },
+  {
+   "label": "Tile Tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fd84"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 681,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0295"
+  },
+  {
+   "label": "Tile Tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "feec"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 676,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    },
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/main.cpp",
+     "line": 635,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "id": "sig0296"
+  },
+  {
+   "label": "Tile tracker",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "feed"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "simeononsecurity/eye-spy",
+     "file": "src/main.cpp",
+     "line": 635,
+     "commit": "5dba436175fd",
+     "license": "Apache-2.0 (NOTICE: attribute SimeonOnSecurity)"
+    }
+   ],
+   "note": "Follow-gated. SignalSweep notes Skullcandy headsets also list FEED",
+   "id": "sig0297"
+  },
+  {
+   "label": "Unwanted-tracker alert (DULT)",
+   "category": "TRACKER",
+   "match": {
+    "type": "ble_uuid",
+    "value": "fcb2"
+   },
+   "weight": null,
+   "tier": "weak",
+   "sources": [
+    {
+     "project": "B0z0dcl0wn/SignalSweep",
+     "file": "firmware/src/mode_watchers_watch.cpp",
+     "line": 685,
+     "commit": "3af18d99c4f2",
+     "license": "GPL-3.0-or-later"
+    }
+   ],
+   "id": "sig0298"
+  }
+ ]
+}
